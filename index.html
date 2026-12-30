@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f2">
+  <title>One cup or two? · An unofficial YovaCare sketch by Wali</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23196359'/%3E%3Cpath fill='%23ffc764' d='M16 5Q7 15 7 19a9 9 0 1 0 18 0Q25 15 16 5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="wordmark">
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <path fill="#267668" d="M2 4q16 0 16 15Q2 19 2 4"/>
+          <path fill="#6cb29b" d="M34 4Q18 4 18 19Q34 19 34 4"/>
+          <path fill="#145449" d="M18 32Q8 26 8 19q10 0 10 7 0-7 10-7 0 7-10 13"/>
+        </svg>
+        YovaCare
+      </div>
+      <p>Unofficial sketch by Wali <span>·</span> fictional chart</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <h1>One cup or <em>two?<svg aria-hidden="true" viewBox="0 0 132 13" preserveAspectRatio="none"><path d="M2 10Q65 -4 129 5Q132 6 128 8Q67 3 5 13Q0 13 2 10" fill="#f0b14c"/></svg></em></h1>
+      <p>Two caregivers each reported 240 mL of juice. How much did Henry drink?</p>
+    </div>
+
+    <article class="chart" aria-labelledby="resident" data-choice="unknown">
+      <header class="resident-bar">
+        <h2 id="resident">
+          <svg class="portrait" viewBox="0 0 52 52" aria-hidden="true">
+            <clipPath id="circle"><circle cx="26" cy="26" r="26"/></clipPath>
+            <g clip-path="url(#circle)">
+              <rect width="52" height="52" fill="#f8e6c3"/>
+              <path d="M4 55q1-16 21-16t22 16" fill="#348477"/>
+              <path d="M20 34v7q5 7 12 0v-8" fill="#d99667"/>
+              <path d="M13 22C9 14 16 6 23 6 35 3 43 13 39 23" fill="#fcfdf5" stroke="#c1b7a2"/>
+              <path d="M15 21C7 16 9 30 15 29c2 8 7 10 12 10s10-4 11-11c5 0 6-11 0-7C38 15 34 11 30 10c-4 5-12 1-15 11" fill="#edb184"/>
+              <path fill="#faf7e9" d="M12 15l4-2-1 12-2-2m23-10 4 4-1 6-2 2"/>
+              <g stroke="#2e4942" stroke-width="1.4" fill="#fff9e9" fill-opacity=".28">
+                <circle cx="20" cy="23" r="5"/><circle cx="33" cy="23" r="5"/><path d="M25 23q1-1 3 0"/>
+              </g>
+              <g fill="#293e36"><circle cx="21" cy="23" r="1.2"/><circle cx="32" cy="23" r="1.2"/></g>
+              <g fill="none" stroke-linecap="round">
+                <path d="M27 24l-1 4 2 .5" stroke="#b97047"/>
+                <path d="M23 31q4 4 8-1" stroke="#82492f" stroke-width="1.4"/>
+                <path d="M17 16q2-2 5-1m9 0q2-1 5 1" stroke="#fff" stroke-width="2"/>
+              </g>
+              <path d="M19 39l7 6-6 3-4-7m17-2-7 6 6 3 4-7" fill="#9bceba"/>
+            </g>
+          </svg>
+          Henry
+          <span class="room"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#bed"/></svg>Room 8</span>
+        </h2>
+        <button class="reset" type="button" disabled>
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#reset"/></svg> Reset
+        </button>
+      </header>
+
+      <div class="review">
+        <div class="notes">
+          <section class="note">
+            <h3><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#chat"/></svg>CNA
+              <span class="byline"><a href="https://yovacare.health/" target="_blank" rel="noopener noreferrer">YovaCare lunch example <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#external"/></svg></a></span>
+            </h3>
+            <div class="cna-line">
+              <p>“…drank 240 of juice.”</p>
+              <p class="field">Fluids <strong id="first-amount">240 mL</strong></p>
+            </div>
+          </section>
+          <section class="note">
+            <h3><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#chat"/></svg>Nurse
+              <span class="byline">Wali’s sample</span>
+            </h3>
+            <p>“Henry finished <strong id="second-amount">240 mL</strong> of juice.”</p>
+            <p class="reply" hidden><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#reply"/></svg><span></span></p>
+          </section>
+        </div>
+
+        <svg class="connections" aria-hidden="true">
+          <g><path/><circle r="3.5"/><circle r="3.5"/></g>
+          <g><path/><circle r="3.5"/><circle r="3.5"/></g>
+        </svg>
+        <div class="glasses" aria-hidden="true">
+          <svg class="glass" viewBox="0 0 126 175"><use href="#juice"/></svg>
+          <svg class="glass" viewBox="0 0 126 175"><use href="#uncertain"/></svg>
+        </div>
+
+        <section class="total" role="status" aria-live="polite" aria-atomic="true">
+          <h3><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#drop"/></svg>Juice total</h3>
+          <p class="amount"><span id="volume">—</span> mL</p>
+          <p id="reason">Same cup?</p>
+          <p class="status"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#clock"/></svg>Draft · needs review</p>
+        </section>
+      </div>
+      <section class="question" aria-labelledby="prompt">
+        <div class="prompt-line">
+          <h3 id="prompt">What did the nurse mean?</h3>
+          <span class="byline" id="sample">Wali’s sample</span>
+        </div>
+        <div class="choices" role="group" aria-labelledby="prompt sample">
+          <button type="button" data-answer="same" aria-pressed="false"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#check"/></svg><span>“I meant his lunch cup.”</span></button>
+          <button type="button" data-answer="another" aria-pressed="false"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#check"/></svg><span>“He finished another cup after lunch.”</span></button>
+        </div>
+      </section>
+    </article>
+    <footer>
+      <p>Henry’s lunch note and fluid amount come from <a href="https://yovacare.health/" target="_blank" rel="noopener noreferrer">YovaCare<svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><use href="#external"/></svg></a>. The nurse’s note, replies and totals are sample data.</p>
+      <p>Sketch by Wali Ahed Hussain</p>
+    </footer>
+  </main>
+
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <path id="bed" d="M3 4v16m18 0v-7a3 3 0 0 0-3-3h-6v6M3 16h18M9.5 10.5a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0"/>
+      <path id="reset" d="M4 10a8.25 8.25 0 1 1 1 7M4 4v6h6"/>
+      <path id="chat" d="M21 13a5 5 0 0 1-5 5h-6l-6 3 1-5a5 5 0 0 1-2-4V9a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5zM8 9h8M8 13h5"/>
+      <path id="external" d="M5 19 19 5M6 5h13v13"/>
+      <path id="reply" d="M5 4v8q0 4 4 4h11m-5-5 5 5-5 5"/>
+      <path id="drop" d="M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0c0-5-5-9-7-13ZM9 15q0 2 2 3"/>
+      <g id="clock"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+      <path id="check" d="M5 12l5 5 9-10"/>
+      <linearGradient id="crystal">
+        <stop stop-color="#b4d1cc"/><stop offset=".08" stop-color="#f5fffe"/><stop offset=".23" stop-color="#d6eae5"/><stop offset=".46" stop-color="#fff" stop-opacity=".3"/><stop offset=".83" stop-color="#e4f2ee"/><stop offset=".96" stop-color="#b9d9d2"/><stop offset="1" stop-color="#f2fcfa"/>
+      </linearGradient>
+      <linearGradient id="amber" x2=".13" y2="1">
+        <stop stop-color="#ffcb48"/><stop offset=".48" stop-color="#ffb329"/><stop offset="1" stop-color="#f79317"/>
+      </linearGradient>
+      <linearGradient id="shine">
+        <stop stop-color="#f2790b" stop-opacity=".85"/><stop offset=".12" stop-color="#fff3a1" stop-opacity=".45"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".63" stop-color="#fff" stop-opacity="0"/><stop offset=".94" stop-color="#ea6909" stop-opacity=".5"/><stop offset="1" stop-color="#ffdb62"/>
+      </linearGradient>
+      <radialGradient id="shadow"><stop stop-color="#384635" stop-opacity=".26"/><stop offset="1" stop-color="#384635" stop-opacity="0"/></radialGradient>
+      <g id="juice">
+        <ellipse cx="65" cy="160" rx="61" ry="13" fill="url(#shadow)"/>
+        <path d="M10 17Q9 6 63 6t53 11l-11 132q-1 12-42 12t-42-12Z" fill="url(#crystal)" stroke="#668c82" stroke-width="1.6"/>
+        <path d="M23 147c8 10 72 10 80 0" fill="none" stroke="#83a79e" stroke-width="2"/>
+        <path id="drink" d="M16 48q0-8 47-8t47 8l-9 94q-1 9-38 9t-38-9Z" fill="url(#amber)"/>
+        <path d="M16 48h94l-9 94q-1 9-38 9t-38-9Z" fill="url(#shine)"/>
+        <ellipse cx="63" cy="48" rx="47" ry="8" fill="#ffda64" stroke="#ee9418" stroke-width="1.1"/>
+        <path d="M19 49q8 7 46 6" stroke="#fff6b6" stroke-width="2" fill="none"/>
+        <g fill="#fff3ab">
+          <ellipse cx="81" cy="46" rx="6" ry="1.6"/><ellipse cx="92" cy="48" rx="2.5" ry="1.2"/>
+          <circle cx="41" cy="66" r="2"/><circle cx="46" cy="71" r="1.3"/><circle cx="85" cy="62" r="1.6"/>
+        </g>
+        <path d="M12 17c1-11 101-11 102 0" stroke="#abc5be" stroke-width="2" fill="none"/>
+        <path d="M10 16c0 14 106 14 106 0" stroke="#6c9389" stroke-width="1.6" fill="none"/>
+        <path d="M19 25l7 69m1 7 1 10" stroke="#fff" opacity=".7" stroke-width="5" stroke-linecap="round"/>
+        <path d="M108 28l-9 99" stroke="#fff" opacity=".6" stroke-width="2.4" stroke-linecap="round"/>
+        <g stroke="#8d4c11" opacity=".85" stroke-width="1.7" stroke-linecap="round">
+          <path d="M93 55l10-2m-6 14 5-1m-11 14 10-2m-6 14 5-1m-11 14 10-2m-6 14 5-1m-11 14 10-2"/>
+        </g>
+        <text x="59" y="98" fill="#683709" font-family="system-ui,sans-serif" font-weight="700" font-size="16" text-anchor="middle">240 mL</text>
+        <path d="M29 141q6 7 53 6" stroke="#ffdc79" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M32 154q10 4 44 3" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </g>
+      <g id="uncertain" stroke="#82a59e" stroke-linecap="round" stroke-width="2" stroke-dasharray="5 6" fill="#f2f8f5" fill-opacity=".7">
+        <path d="M10 17Q9 6 63 6t53 11l-11 132q-1 12-42 12t-42-12Z"/>
+        <path d="M10 16c0 14 106 14 106 0" fill="none"/>
+        <path d="M49 75c0-16 29-18 29-1 0 13-16 13-16 27m0 14v1" stroke="#649086" stroke-width="6" stroke-dasharray="none" fill="none"/>
+      </g>
+    </defs>
+  </svg>
+</body>
+</html>
